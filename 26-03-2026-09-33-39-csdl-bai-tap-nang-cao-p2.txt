@@ -1,0 +1,27 @@
+--19. Chuẩn hóa bảng chứa dữ liệu bị lặp
+Bất thường khi thêm (Insertion Anomaly): Bạn không thể thêm một khách hàng mới vào hệ thống nếu 
+họ chưa tiến hành mua bất kỳ đơn hàng nào, hoặc không thể lưu kho một sản phẩm mới nếu sản phẩm 
+đó chưa được đặt mua.
+Bất thường khi sửa (Update Anomaly): Nếu khách hàng thay đổi DiaChi, bạn sẽ phải quét và cập 
+nhật lại toàn bộ các dòng (đơn hàng) mà khách hàng này từng mua trong lịch sử. Nếu sót, dữ liệu 
+địa chỉ của cùng 1 khách hàng sẽ bị mâu thuẫn giữa các dòng.  
+Bất thường khi xóa (Deletion Anomaly): Nếu xóa một đơn hàng duy nhất của một khách hàng, bạn sẽ 
+vô tình xóa mất hoàn toàn thông tin hồ sơ của khách hàng đó (TenKH, DiaChi) khỏi hệ thống.
+
+--20. Chuẩn hóa bảng ChiTietDonHang
+Tách thành 4 bảng độc lập như đề bài định hướng nhằm triệt tiêu các phụ thuộc hàm từng phần và phụ thuộc bắc cầu:  
+1.Bảng KháchHang   
+Khóa chính (PK): MaKH
+Thuộc tính: TenKH, DiaChi   
+2. Bảng SanPham   
+Khóa chính (PK): MaSP   
+Thuộc tính: TenSP, DonGia   
+3. Bảng DonHang   
+Khóa chính (PK): MaDH   
+Thuộc tính: NgayDatHang (thông tin bổ sung logic)
+Khóa ngoại (FK): MaKH tham chiếu đến KháchHang(MaKH)
+4. Bảng ChiTietDonHang   
+Khóa chính tổ hợp (Composite PK): (MaDH, MaSP)   
+Thuộc tính: SoLuong   
+Khóa ngoại (FK1): MaDH tham chiếu đến DonHang(MaDH)
+Khóa ngoại (FK2): MaSP tham chiếu đến SanPham(MaSP)
